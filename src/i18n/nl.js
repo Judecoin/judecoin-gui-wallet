@@ -40,7 +40,6 @@ export default {
     generate: "GENEREREN",
     import: "IMPORTEREN",
     importWallet: "PORTEMONNEE IMPORTEREN | PORTEMONNEES IMPORTEREN",
-    ons: "JUDE NAME SERVICE",
     max: "MAX",
     min: "MIN",
     next: "VOLGENDE",
@@ -121,11 +120,6 @@ export default {
       message: "Wilt u sleutelafbeeldingen {type}?",
       export: "Exporteren",
       import: "Importeren"
-    },
-    onsUpdate: {
-      title: "ONS-record bijwerken",
-      message: "Wilt u het ONS-record bijwerken?",
-      ok: "BIJWERKEN"
     },
     noPassword: {
       title: "Geen wachtwoord ingesteld",
@@ -255,10 +249,8 @@ export default {
     },
     limitDownloadRate: "DOWNLOADSNELHEID BEPERKEN",
     limitUploadRate: "UPLOADSNELHEID BEPERKEN",
-    onsType: "ONS-RECORDTYPE",
     localDaemonIP: "LOKALE DAEMON IP",
     localDaemonPort: "LOKALE DAEMON-POORT",
-    lokinetFullAddress: "VOLLEDIG LOKINET-ADRES",
     maxIncomingPeers: "MAX INKOMENDE PEERS",
     maxOutgoingPeers: "MAX UITGAANDE PEERS",
     message: "BERICHT",
@@ -278,7 +270,6 @@ export default {
     seedLanguage: "SEED-TAAL",
     serviceNodeCommand: "SERVICE NODE OPDRACHT",
     serviceNodeKey: "SERVICE NODE SLEUTEL",
-    sessionId: "SESSION ID",
     signature: "HANDTEKENING",
     transactionId: "TRANSACTIE-ID",
     walletAddress: "PORTEMONNEE-ADRES",
@@ -319,13 +310,10 @@ export default {
     changePassword: "Wachtwoord wijzigen",
     copyAddress: "Adres kopiëren",
     copyBackupOwner: "Back-up eigenaar kopiëren",
-    copyLokinetAddress: "Lokinet-adres kopiëren",
-    copyLokinetName: "Lokinet-naam kopiëren",
     copyName: "Naam kopiëren",
     copyOwner: "Eigenaar kopiëren",
     copyQR: "QR-code kopiëren",
     copySeedWords: "Herstelwoorden kopiëren",
-    copySessionId: "Session ID kopiëren",
     copySpendKey: "Bestedingssleutel kopiëren",
     copyServiceNodeKey: "Service node sleutel kopiëren",
     copyTransactionId: "Transactie-ID kopiëren",
@@ -355,16 +343,12 @@ export default {
       backupOwnerCopied: "Back-up eigenaar gekopieerd naar klembord",
       bannedPeer: "{host} geblokkeerd tot {time}",
       copied: "{item} gekopieerd naar klembord",
-      decryptedONSRecord: "ONS-record voor {name} succesvol ontsleuteld",
       exportTransfers: "Transacties geëxporteerd naar {filename}",
       itemSaved: "{item} opgeslagen in {filename}",
       keyImages: {
         exported: "Sleutelafbeeldingen geëxporteerd naar {filename}",
         imported: "Sleutelafbeeldingen geïmporteerd"
       },
-      onsRecordUpdated: "ONS-record is succesvol bijgewerkt",
-      lokinetAddressCopied: "Volledig Lokinet-adres gekopieerd",
-      lokinetNameCopied: "Lokinet-naam gekopieerd",
       passwordUpdated: "Wachtwoord bijgewerkt",
       namePurchased: "Naam succesvol gekocht",
       nameRenewed: "Naam succesvol verlengd",
@@ -392,7 +376,6 @@ export default {
       copyWalletFail: "Portemonnee kopiëren mislukt",
       copyingPrivateKeys: "Fout bij het kopiëren van privésleutels",
       dataPathNotFound: "Gegevensopslagpad niet gevonden",
-      decryptONSRecord: "Ontsleutelen van ONS-record voor {name} mislukt",
       differentNetType: "Externe node gebruikt een ander netwerktype",
       enterSeedWords: "Voer herstelwoorden in",
       enterTransactionId: "Voer transactie-ID in",
@@ -464,11 +447,6 @@ export default {
       "Gegevens die u wilt ondertekenen met de privésleutel van uw primaire adres",
     filterTx: "Voer een ID, naam, adres of bedrag in",
     hexCharacters: "{count} hexadecimale tekens",
-    onsName: "De naam om te kopen via Jude Name Service",
-    onsBackupOwner: "Het portemonnee-adres van de back-up eigenaar",
-    onsDecryptName: "Een ONS-naam die van u is",
-    lokinetFullAddress:
-      "Volledig Lokinet-adres om ONS-naam aan te koppelen (zonder .loki)",
     mnemonicSeed: "25 woorden mnemonische seed",
     pasteTransactionId: "Transactie-ID plakken",
     pasteTransactionProof: "Transactiebewijs plakken",
@@ -476,13 +454,11 @@ export default {
       "Optioneel bericht waartegen de handtekening is ondertekend",
     recipientWalletAddress: "Portemonnee-adres van de ontvanger",
     selectAFile: "Selecteer een bestand",
-    sessionId: "De Session ID om te koppelen aan Jude Name Service",
     signature: "Te verifiëren handtekening",
     transactionNotes:
       "Aanvullende notities om lokaal aan de transactie te koppelen",
     unsignedData:
       "De gegevens zoals ze eruit moeten zien voordat ze werden ondertekend",
-    walletAddress: "Portemonnee-adres om ONS-naam aan te koppelen",
     walletName: "Een naam voor uw portemonnee",
     walletPassword: "Wachtwoord voor de portemonnee"
   },
@@ -546,23 +522,10 @@ export default {
     editAddressBookEntry: "Adresboekvermelding bewerken",
     expirationHeight: "Verloopdatum hoogte",
     nextPayout: "Volgende uitbetaling",
-    ons: {
-      sessionID: "Session ID",
-      wallet: "Portemonnee-adres",
-      lokinetName1Year: "Lokinet-naam 1 jaar",
-      lokinetNameXYears: "Lokinet-naam {years} jaar",
-      prices: "ONS-prijzen:"
-    },
-    onsPurchaseDescription:
-      "Koop of werk een ONS-record bij. Als u een naam koopt, kan het een minuut of twee duren voordat deze in de lijst verschijnt.",
-    onsDescription:
-      "Hier vindt u alle ONS-namen die eigendom zijn van deze portemonnee. Het ontsleutelen van een record dat u bezit, geeft de naam en waarde van dat ONS-record terug.",
     hardwareWallet: "Hardware-portemonnee",
     hardwareWallets: "Hardware-portemonnees",
     loadingSettings: "Instellingen laden",
     judeBalance: "Saldo",
-    lokinetNameDescription:
-      "Koop of werk een naam bij op Lokinet. Als u een naam koopt, kan het een minuut of twee duren voordat deze in de lijst verschijnt. Bezoek voor meer informatie over Lokinet: ",
     judeAccumulatedRewards: "Opgebouwde beloningen",
     judeUnlockedBalance: "Ontgrendeld saldo",
     judeUnlockedShort: "Ontgrendeld",
@@ -595,8 +558,6 @@ export default {
     saveToAddressBook: "Opslaan in adresboek",
     seedWords: "Herstelwoorden",
     selectLanguage: "Taal selecteren",
-    registrationStakingMigrationJudeToSessionToken:
-      "Registratie en staking in nieuwe Service Nodes is uitgeschakeld vanwege de lopende migratie van Jude naar Session Token. Lees hier meer: ",
     serviceNodeContributionDescription:
       "Staking draagt bij aan de veiligheid van het Judecoin-netwerk. Voor uw bijdrage verdient u JUDE. Bezoek voor meer informatie over staking de",
     serviceNodeRegistrationDescription:
@@ -695,16 +656,8 @@ export default {
     changePassword: "Wachtwoord wijzigen",
     configure: "Configureren",
     currentlyStakedNodes: "Huidig gestakede nodes",
-    onsRecordDetails: "ONS-recorddetails",
-    onsSessionRecords: "Session-records",
-    onsLokinetRecords: "Lokinet-records",
-    onsWalletRecords: "Portemonnee-records",
     privateKeys: "Seed en sleutels",
     rescanWallet: "Portemonnee opnieuw scannen",
-    ons: {
-      purchase: "KOPEN",
-      myOns: "MIJN ONS"
-    },
     serviceNode: {
       registration: "REGISTRATIE",
       staking: "STAKING",
@@ -727,7 +680,6 @@ export default {
       createNew: "Nieuwe portemonnee aanmaken",
       createdOrRestored: "Portemonnee aangemaakt/hersteld",
       importFromFile: "Portemonnee importeren vanuit bestand",
-      importFromLegacyGUI: "Portemonnee importeren vanuit oude GUI",
       importFromOldGUI: "Portemonnee importeren vanuit oude GUI",
       restoreFromSeed: "Portemonnee herstellen vanuit seed",
       restoreFromKeys: "Portemonnee herstellen vanuit sleutels",

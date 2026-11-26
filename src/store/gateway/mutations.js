@@ -54,10 +54,6 @@ export const set_verify_status = (state, data) => {
   };
 };
 
-export const set_ons_status = (state, data) => {
-  state.ons_status = data;
-};
-
 export const set_update_required = (state, data) => {
   state.update_required = data;
 };

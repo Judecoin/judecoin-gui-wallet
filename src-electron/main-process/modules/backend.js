@@ -816,7 +816,7 @@ export class Backend {
                       }
                     });
 
-                    this.walletd.listWallets(true);
+                    this.walletd.listWallets();
 
                     this.send("set_app_data", {
                       status: {

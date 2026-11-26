@@ -58,11 +58,6 @@ export default [
         component: () => import("pages/wallet-select/import")
       },
       {
-        path: "import-legacy",
-        name: "wallet-import-legacy",
-        component: () => import("pages/wallet-select/import-legacy")
-      },
-      {
         path: "created",
         name: "wallet-created",
         component: () => import("pages/wallet-select/created")
@@ -97,10 +92,6 @@ export default [
       {
         path: "servicenode",
         component: () => import("pages/wallet/service-node")
-      },
-      {
-        path: "ons",
-        component: () => import("pages/wallet/ons")
       },
       {
         path: "advanced",

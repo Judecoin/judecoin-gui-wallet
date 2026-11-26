@@ -2,9 +2,7 @@ import { ipcRenderer } from "src/electron-api";
 import { Notify, Dialog, Loading, LocalStorage } from "quasar";
 import { i18n, changeLanguage } from "src/boot/i18n";
 const { emitAddressValidation } = require("src/utils/address-validation-event");
-const {
-  shouldDeferGatewayEvent
-} = require("src/utils/gateway-update-gate");
+const { shouldDeferGatewayEvent } = require("src/utils/gateway-update-gate");
 
 class EventEmitter {
   constructor() {
@@ -215,9 +213,6 @@ export class Gateway extends EventEmitter {
       case "set_valid_address":
         emitAddressValidation(this, decrypted_data.data);
         break;
-      case "set_decrypt_record_result":
-        this.emit("decrypt_record_result", decrypted_data.data);
-        break;
       case "set_app_data":
         this.app.store.commit("gateway/set_app_data", decrypted_data.data);
         break;
@@ -251,16 +246,6 @@ export class Gateway extends EventEmitter {
           data.message = this.geti18n(data.i18n);
         }
         this.app.store.commit("gateway/set_sweep_all_status", data);
-        break;
-      }
-
-      case "set_ons_status": {
-        const data = { ...decrypted_data.data };
-        if (data.i18n) {
-          data.message = this.geti18n(data.i18n);
-        }
-
-        this.app.store.commit("gateway/set_ons_status", data);
         break;
       }
 

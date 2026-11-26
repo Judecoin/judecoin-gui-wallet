@@ -40,7 +40,6 @@ export default {
     generate: "產生",
     import: "匯入",
     importWallet: "匯入錢包 | 匯入錢包",
-    ons: "JUDE 名稱服務",
     max: "最大",
     min: "最小",
     next: "下一步",
@@ -117,11 +116,6 @@ export default {
       message: "是否要{type}金鑰影像?",
       export: "匯出",
       import: "匯入"
-    },
-    onsUpdate: {
-      title: "更新 ONS 記錄",
-      message: "是否要更新 ONS 記錄?",
-      ok: "更新"
     },
     noPassword: {
       title: "未設定密碼",
@@ -248,10 +242,8 @@ export default {
     },
     limitDownloadRate: "限制下載速率",
     limitUploadRate: "限制上傳速率",
-    onsType: "ONS 記錄類型",
     localDaemonIP: "本地節點程式 IP",
     localDaemonPort: "本地節點程式連接埠",
-    lokinetFullAddress: "LOKINET 完整地址",
     maxIncomingPeers: "最大傳入連線數",
     maxOutgoingPeers: "最大傳出連線數",
     message: "訊息",
@@ -271,7 +263,6 @@ export default {
     seedLanguage: "助記詞語言",
     serviceNodeCommand: "服務節點指令",
     serviceNodeKey: "服務節點金鑰",
-    sessionId: "SESSION ID",
     signature: "簽名",
     transactionId: "交易 ID",
     walletAddress: "錢包地址",
@@ -312,13 +303,10 @@ export default {
     changePassword: "變更密碼",
     copyAddress: "複製地址",
     copyBackupOwner: "複製備份擁有者",
-    copyLokinetAddress: "複製 Lokinet 地址",
-    copyLokinetName: "複製 Lokinet 名稱",
     copyName: "複製名稱",
     copyOwner: "複製擁有者",
     copyQR: "複製 QR Code",
     copySeedWords: "複製助記詞",
-    copySessionId: "複製 Session ID",
     copySpendKey: "複製支出密鑰",
     copyServiceNodeKey: "複製服務節點金鑰",
     copyTransactionId: "複製交易 ID",
@@ -348,16 +336,12 @@ export default {
       backupOwnerCopied: "備份擁有者已複製到剪貼簿",
       bannedPeer: "已封鎖 {host} 直到 {time}",
       copied: "{item} 已複製到剪貼簿",
-      decryptedONSRecord: "已成功解密 {name} 的 ONS 記錄",
       exportTransfers: "交易記錄已匯出至 {filename}",
       itemSaved: "{item} 已儲存至 {filename}",
       keyImages: {
         exported: "金鑰影像已匯出至 {filename}",
         imported: "金鑰影像已匯入"
       },
-      onsRecordUpdated: "ONS 記錄已成功更新",
-      lokinetAddressCopied: "Lokinet 完整地址已複製",
-      lokinetNameCopied: "Lokinet 名稱已複製",
       passwordUpdated: "密碼已更新",
       namePurchased: "名稱購買成功",
       nameRenewed: "名稱續期成功",
@@ -383,7 +367,6 @@ export default {
       copyWalletFail: "複製錢包失敗",
       copyingPrivateKeys: "複製私鑰時發生錯誤",
       dataPathNotFound: "找不到資料儲存路徑",
-      decryptONSRecord: "解密 {name} 的 ONS 記錄失敗",
       differentNetType: "遠端節點使用了不同的網路類型",
       enterSeedWords: "請輸入助記詞",
       enterTransactionId: "請輸入交易 ID",
@@ -450,10 +433,6 @@ export default {
     dataToSign: "您想使用主地址私鑰簽署的資料",
     filterTx: "輸入 ID、名稱、地址或金額",
     hexCharacters: "{count} 個十六進位字元",
-    onsName: "透過 Jude 名稱服務購買的名稱",
-    onsBackupOwner: "備份擁有者的錢包地址",
-    onsDecryptName: "您擁有的 ONS 名稱",
-    lokinetFullAddress: "要將 ONS 名稱映射至的 Lokinet 完整地址（不含 .loki）",
     mnemonicSeed: "25 個單詞的助記詞",
     publicWalletAddress: "錢包主地址（J 開頭）",
     pasteTransactionId: "貼上交易 ID",
@@ -461,11 +440,9 @@ export default {
     proveOptionalMessage: "用於驗證簽名的選填訊息",
     recipientWalletAddress: "收款方的錢包地址",
     selectAFile: "請選擇一個檔案",
-    sessionId: "要連結至 Jude 名稱服務的 Session ID",
     signature: "要驗證的簽名",
     transactionNotes: "附加到交易的本地備註",
     unsignedData: "簽署前的原始資料",
-    walletAddress: "要將 ONS 名稱映射至的錢包地址",
     walletName: "為您的錢包取個名稱",
     walletPassword: "錢包密碼"
   },
@@ -527,23 +504,10 @@ export default {
     editAddressBookEntry: "編輯地址簿項目",
     expirationHeight: "到期高度",
     nextPayout: "下次支付",
-    ons: {
-      sessionID: "Session ID",
-      wallet: "錢包地址",
-      lokinetName1Year: "Lokinet 名稱 1 年",
-      lokinetNameXYears: "Lokinet 名稱 {years} 年",
-      prices: "ONS 價格:"
-    },
-    onsPurchaseDescription:
-      "購買或更新 ONS 記錄.如果您購買了一個名稱,可能需要一兩分鐘才會顯示在清單中.",
-    onsDescription:
-      "這裡可以查看此錢包擁有的所有 ONS 名稱.解密您擁有的記錄將返回該 ONS 記錄的名稱和值.",
     hardwareWallet: "硬體錢包",
     hardwareWallets: "硬體錢包",
     loadingSettings: "正在載入設定",
     judeBalance: "餘額",
-    lokinetNameDescription:
-      "在 Lokinet 上購買或更新名稱.如果您購買了一個名稱,可能需要一兩分鐘才會顯示在清單中.如需了解更多關於 Lokinet 的資訊,請造訪:",
     judeAccumulatedRewards: "累計獎勵",
     judeUnlockedBalance: "可用餘額",
     judeUnlockedShort: "可用",
@@ -574,8 +538,6 @@ export default {
     saveToAddressBook: "儲存至地址簿",
     seedWords: "助記詞",
     selectLanguage: "選擇語言",
-    registrationStakingMigrationJudeToSessionToken:
-      "由於 Jude 正在遷移至 Session Token,新服務節點的註冊和質押功能已暫時停用.閱讀更多:",
     serviceNodeContributionDescription:
       "質押有助於維護 Judecoin 網路的安全性.作為回報,您將獲得 JUDE 獎勵.如需了解更多關於質押的資訊,請造訪",
     serviceNodeRegistrationDescription:
@@ -671,16 +633,8 @@ export default {
     changePassword: "變更密碼",
     configure: "設定",
     currentlyStakedNodes: "目前質押的節點",
-    onsRecordDetails: "ONS 記錄詳情",
-    onsSessionRecords: "Session 記錄",
-    onsLokinetRecords: "Lokinet 記錄",
-    onsWalletRecords: "錢包記錄",
     privateKeys: "種子和密鑰",
     rescanWallet: "重新掃描錢包",
-    ons: {
-      purchase: "購買",
-      myOns: "我的 ONS"
-    },
     serviceNode: {
       registration: "註冊",
       staking: "質押",
@@ -703,7 +657,6 @@ export default {
       createNew: "創建新錢包",
       createdOrRestored: "錢包已創建/恢復",
       importFromFile: "從檔案匯入錢包",
-      importFromLegacyGUI: "從舊版 GUI 匯入錢包",
       importFromOldGUI: "從舊版 GUI 匯入錢包",
       restoreFromSeed: "從助記詞恢復錢包",
       restoreFromKeys: "從私鑰恢復錢包",

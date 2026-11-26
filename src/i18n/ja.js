@@ -40,7 +40,6 @@ export default {
     generate: "生成",
     import: "インポート",
     importWallet: "ウォレットをインポート | ウォレットをインポート",
-    ons: "JUDE NAME SERVICE",
     max: "最大",
     min: "最小",
     next: "次へ",
@@ -120,11 +119,6 @@ export default {
       message: "キーイメージを{type}しますか？",
       export: "エクスポート",
       import: "インポート"
-    },
-    onsUpdate: {
-      title: "ONSレコードを更新",
-      message: "ONSレコードを更新しますか？",
-      ok: "更新"
     },
     noPassword: {
       title: "パスワード未設定",
@@ -253,10 +247,8 @@ export default {
     },
     limitDownloadRate: "ダウンロード速度制限",
     limitUploadRate: "アップロード速度制限",
-    onsType: "ONSレコード種別",
     localDaemonIP: "ローカルデーモンIP",
     localDaemonPort: "ローカルデーモンポート",
-    lokinetFullAddress: "LOKINETフルアドレス",
     maxIncomingPeers: "最大受信ピア数",
     maxOutgoingPeers: "最大送信ピア数",
     message: "メッセージ",
@@ -276,7 +268,6 @@ export default {
     seedLanguage: "シード言語",
     serviceNodeCommand: "サービスノードコマンド",
     serviceNodeKey: "サービスノードキー",
-    sessionId: "SESSION ID",
     signature: "署名",
     transactionId: "トランザクションID",
     walletAddress: "ウォレットアドレス",
@@ -317,13 +308,10 @@ export default {
     changePassword: "パスワード変更",
     copyAddress: "アドレスをコピー",
     copyBackupOwner: "バックアップオーナーをコピー",
-    copyLokinetAddress: "Lokinetアドレスをコピー",
-    copyLokinetName: "Lokinet名をコピー",
     copyName: "名前をコピー",
     copyOwner: "オーナーをコピー",
     copyQR: "QRコードをコピー",
     copySeedWords: "シードワードをコピー",
-    copySessionId: "Session IDをコピー",
     copySpendKey: "スペンドキーをコピー",
     copyServiceNodeKey: "サービスノードキーをコピー",
     copyTransactionId: "トランザクションIDをコピー",
@@ -353,16 +341,12 @@ export default {
       backupOwnerCopied: "バックアップオーナーをクリップボードにコピーしました",
       bannedPeer: "{host}を{time}までBANしました",
       copied: "{item}をクリップボードにコピーしました",
-      decryptedONSRecord: "{name}のONSレコードを正常に復号しました",
       exportTransfers: "取引を{filename}にエクスポートしました",
       itemSaved: "{item}を{filename}に保存しました",
       keyImages: {
         exported: "キーイメージを{filename}にエクスポートしました",
         imported: "キーイメージをインポートしました"
       },
-      onsRecordUpdated: "ONSレコードが正常に更新されました",
-      lokinetAddressCopied: "Lokinetフルアドレスをコピーしました",
-      lokinetNameCopied: "Lokinet名をコピーしました",
       passwordUpdated: "パスワードが更新されました",
       namePurchased: "名前が正常に購入されました",
       nameRenewed: "名前が正常に更新されました",
@@ -390,7 +374,6 @@ export default {
       copyWalletFail: "ウォレットのコピーに失敗しました",
       copyingPrivateKeys: "秘密鍵のコピーに失敗しました",
       dataPathNotFound: "データ保存パスが見つかりません",
-      decryptONSRecord: "{name}のONSレコードの復号に失敗しました",
       differentNetType:
         "リモートノードは異なるネットワーク種別を使用しています",
       enterSeedWords: "シードワードを入力してください",
@@ -462,21 +445,15 @@ export default {
     dataToSign: "プライマリアドレスの秘密鍵で署名するデータ",
     filterTx: "ID、名前、アドレス、または金額を入力",
     hexCharacters: "{count}桁の16進数文字",
-    onsName: "Jude Name Serviceで購入する名前",
-    onsBackupOwner: "バックアップオーナーのウォレットアドレス",
-    onsDecryptName: "あなたが所有するONS名",
-    lokinetFullAddress: "ONS名をマッピングするLokinetフルアドレス（.lokiなし）",
     mnemonicSeed: "25語のニーモニックシード",
     pasteTransactionId: "トランザクションIDを貼り付け",
     pasteTransactionProof: "トランザクション証明を貼り付け",
     proveOptionalMessage: "署名に対するオプションのメッセージ",
     recipientWalletAddress: "受取人のウォレットアドレス",
     selectAFile: "ファイルを選択してください",
-    sessionId: "Jude Name Serviceにリンクする Session ID",
     signature: "検証する署名",
     transactionNotes: "トランザクションにローカルで添付する追加メモ",
     unsignedData: "署名前のデータ",
-    walletAddress: "ONS名をマッピングするウォレットアドレス",
     walletName: "ウォレットの名前",
     walletPassword: "ウォレットのパスワード"
   },
@@ -539,23 +516,10 @@ export default {
     editAddressBookEntry: "アドレス帳エントリを編集",
     expirationHeight: "有効期限ブロック高",
     nextPayout: "次の報酬支払い",
-    ons: {
-      sessionID: "Session ID",
-      wallet: "ウォレットアドレス",
-      lokinetName1Year: "Lokinet名 1年",
-      lokinetNameXYears: "Lokinet名 {years}年",
-      prices: "ONS価格："
-    },
-    onsPurchaseDescription:
-      "ONSレコードを購入または更新します。名前を購入した場合、リストに表示されるまで1〜2分かかる場合があります。",
-    onsDescription:
-      "このウォレットが所有するすべてのONS名を確認できます。所有するレコードを復号すると、そのONSレコードの名前と値が表示されます。",
     hardwareWallet: "ハードウェアウォレット",
     hardwareWallets: "ハードウェアウォレット",
     loadingSettings: "設定を読み込み中",
     judeBalance: "残高",
-    lokinetNameDescription:
-      "Lokinetの名前を購入または更新します。名前を購入した場合、リストに表示されるまで1〜2分かかる場合があります。Lokinetの詳細については、こちらをご覧ください：",
     judeAccumulatedRewards: "累積報酬",
     judeUnlockedBalance: "ロック解除済み残高",
     judeUnlockedShort: "ロック解除済み",
@@ -588,8 +552,6 @@ export default {
     saveToAddressBook: "アドレス帳に保存",
     seedWords: "シードワード",
     selectLanguage: "言語を選択",
-    registrationStakingMigrationJudeToSessionToken:
-      "JudeからSession Tokenへの移行に伴い、新しいサービスノードへの登録とステーキングは無効になっています。詳細はこちら：",
     serviceNodeContributionDescription:
       "ステーキングはJudecoinネットワークの安全性に貢献します。貢献に対してJUDEを獲得できます。ステーキングの詳細については、こちらをご覧ください",
     serviceNodeRegistrationDescription:
@@ -688,16 +650,8 @@ export default {
     changePassword: "パスワード変更",
     configure: "設定",
     currentlyStakedNodes: "ステーキング中のノード",
-    onsRecordDetails: "ONSレコード詳細",
-    onsSessionRecords: "Sessionレコード",
-    onsLokinetRecords: "Lokinetレコード",
-    onsWalletRecords: "ウォレットレコード",
     privateKeys: "シードと秘密鍵",
     rescanWallet: "ウォレットを再スキャン",
-    ons: {
-      purchase: "購入",
-      myOns: "マイONS"
-    },
     serviceNode: {
       registration: "登録",
       staking: "ステーキング",
@@ -720,7 +674,6 @@ export default {
       createNew: "新しいウォレットを作成",
       createdOrRestored: "ウォレットの作成/復元完了",
       importFromFile: "ファイルからウォレットをインポート",
-      importFromLegacyGUI: "レガシーGUIからウォレットをインポート",
       importFromOldGUI: "旧GUIからウォレットをインポート",
       restoreFromSeed: "シードからウォレットを復元",
       restoreFromKeys: "秘密鍵からウォレットを復元",

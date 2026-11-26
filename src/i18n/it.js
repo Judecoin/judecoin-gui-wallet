@@ -40,7 +40,6 @@ export default {
     generate: "GENERA",
     import: "IMPORTA",
     importWallet: "IMPORTA PORTAFOGLIO | IMPORTA PORTAFOGLI",
-    ons: "JUDE NAME SERVICE",
     max: "MAX",
     min: "MIN",
     next: "AVANTI",
@@ -121,11 +120,6 @@ export default {
       message: "Vuoi {type} le immagini chiave?",
       export: "Esportare",
       import: "Importare"
-    },
-    onsUpdate: {
-      title: "Aggiorna record ONS",
-      message: "Vuoi aggiornare il record ONS?",
-      ok: "AGGIORNA"
     },
     noPassword: {
       title: "Nessuna password impostata",
@@ -254,10 +248,8 @@ export default {
     },
     limitDownloadRate: "LIMITE VELOCITÀ DOWNLOAD",
     limitUploadRate: "LIMITE VELOCITÀ UPLOAD",
-    onsType: "TIPO RECORD ONS",
     localDaemonIP: "IP DAEMON LOCALE",
     localDaemonPort: "PORTA DAEMON LOCALE",
-    lokinetFullAddress: "INDIRIZZO COMPLETO LOKINET",
     maxIncomingPeers: "MAX PEER IN ENTRATA",
     maxOutgoingPeers: "MAX PEER IN USCITA",
     message: "MESSAGGIO",
@@ -277,7 +269,6 @@ export default {
     seedLanguage: "LINGUA SEED",
     serviceNodeCommand: "COMANDO NODO DI SERVIZIO",
     serviceNodeKey: "CHIAVE NODO DI SERVIZIO",
-    sessionId: "SESSION ID",
     signature: "FIRMA",
     transactionId: "ID TRANSAZIONE",
     walletAddress: "INDIRIZZO PORTAFOGLIO",
@@ -318,13 +309,10 @@ export default {
     changePassword: "Cambia Password",
     copyAddress: "Copia indirizzo",
     copyBackupOwner: "Copia proprietario di backup",
-    copyLokinetAddress: "Copia indirizzo Lokinet",
-    copyLokinetName: "Copia nome Lokinet",
     copyName: "Copia nome",
     copyOwner: "Copia proprietario",
     copyQR: "Copia codice QR",
     copySeedWords: "Copia parole seed",
-    copySessionId: "Copia Session ID",
     copySpendKey: "Copia chiave di spesa",
     copyServiceNodeKey: "Copia chiave nodo di servizio",
     copyTransactionId: "Copia ID transazione",
@@ -354,16 +342,12 @@ export default {
       backupOwnerCopied: "Proprietario di backup copiato negli appunti",
       bannedPeer: "Peer {host} bloccato fino a {time}",
       copied: "{item} copiato negli appunti",
-      decryptedONSRecord: "Record ONS per {name} decifrato con successo",
       exportTransfers: "Trasferimenti esportati in {filename}",
       itemSaved: "{item} salvato in {filename}",
       keyImages: {
         exported: "Immagini chiave esportate in {filename}",
         imported: "Immagini chiave importate"
       },
-      onsRecordUpdated: "Record ONS aggiornato con successo",
-      lokinetAddressCopied: "Indirizzo completo Lokinet copiato",
-      lokinetNameCopied: "Nome Lokinet copiato",
       passwordUpdated: "Password aggiornata",
       namePurchased: "Nome acquistato con successo",
       nameRenewed: "Nome rinnovato con successo",
@@ -392,7 +376,6 @@ export default {
       copyWalletFail: "Copia del portafoglio non riuscita",
       copyingPrivateKeys: "Errore nella copia delle chiavi private",
       dataPathNotFound: "Percorso archiviazione dati non trovato",
-      decryptONSRecord: "Impossibile decifrare il record ONS per {name}",
       differentNetType: "Il nodo remoto utilizza un tipo di rete diverso",
       enterSeedWords: "Inserisci le parole seed",
       enterTransactionId: "Inserisci l'ID transazione",
@@ -464,11 +447,6 @@ export default {
       "Dati che vuoi firmare con la chiave privata del tuo indirizzo principale",
     filterTx: "Inserisci un ID, nome, indirizzo o importo",
     hexCharacters: "{count} caratteri esadecimali",
-    onsName: "Il nome da acquistare tramite Jude Name Service",
-    onsBackupOwner: "L'indirizzo del portafoglio del proprietario di backup",
-    onsDecryptName: "Un nome ONS che ti appartiene",
-    lokinetFullAddress:
-      "Indirizzo completo Lokinet a cui mappare il nome ONS (senza .loki)",
     mnemonicSeed: "Seed mnemonico di 25 parole",
     pasteTransactionId: "Incolla ID transazione",
     pasteTransactionProof: "Incolla prova transazione",
@@ -476,11 +454,9 @@ export default {
       "Messaggio opzionale contro cui la firma è stata generata",
     recipientWalletAddress: "Indirizzo portafoglio del destinatario",
     selectAFile: "Seleziona un file",
-    sessionId: "Il Session ID da collegare al Jude Name Service",
     signature: "Firma da verificare",
     transactionNotes: "Note aggiuntive da allegare localmente alla transazione",
     unsignedData: "I dati come dovrebbero apparire prima della firma",
-    walletAddress: "Indirizzo portafoglio a cui mappare il nome ONS",
     walletName: "Un nome per il tuo portafoglio",
     walletPassword: "Password del portafoglio"
   },
@@ -544,23 +520,10 @@ export default {
     editAddressBookEntry: "Modifica voce rubrica",
     expirationHeight: "Altezza di scadenza",
     nextPayout: "Prossimo pagamento",
-    ons: {
-      sessionID: "Session ID",
-      wallet: "Indirizzo Portafoglio",
-      lokinetName1Year: "Nome Lokinet 1 anno",
-      lokinetNameXYears: "Nome Lokinet {years} anni",
-      prices: "Prezzi ONS:"
-    },
-    onsPurchaseDescription:
-      "Acquista o aggiorna un record ONS. Se acquisti un nome, potrebbe essere necessario un minuto o due prima che appaia nell'elenco.",
-    onsDescription:
-      "Qui puoi trovare tutti i nomi ONS posseduti da questo portafoglio. Decifrando un record che possiedi otterrai il nome e il valore di quel record ONS.",
     hardwareWallet: "Portafoglio hardware",
     hardwareWallets: "Portafogli hardware",
     loadingSettings: "Caricamento impostazioni",
     judeBalance: "Saldo",
-    lokinetNameDescription:
-      "Acquista o aggiorna un nome su Lokinet. Se acquisti un nome potrebbe essere necessario un minuto o due prima che appaia nell'elenco. Per saperne di più su Lokinet visita: ",
     judeAccumulatedRewards: "Ricompense accumulate",
     judeUnlockedBalance: "Saldo sbloccato",
     judeUnlockedShort: "Sbloccato",
@@ -593,8 +556,6 @@ export default {
     saveToAddressBook: "Salva nella rubrica",
     seedWords: "Parole seed",
     selectLanguage: "Seleziona lingua",
-    registrationStakingMigrationJudeToSessionToken:
-      "La registrazione e lo staking in nuovi Nodi di Servizio sono disabilitati a causa della migrazione in corso da Jude a Session Token. Leggi di più qui: ",
     serviceNodeContributionDescription:
       "Lo staking contribuisce alla sicurezza della rete Judecoin. Per il tuo contributo, guadagni JUDE. Per saperne di più sullo staking, visita il",
     serviceNodeRegistrationDescription:
@@ -693,16 +654,8 @@ export default {
     changePassword: "Cambia password",
     configure: "Configura",
     currentlyStakedNodes: "Nodi attualmente in staking",
-    onsRecordDetails: "Dettagli record ONS",
-    onsSessionRecords: "Record Session",
-    onsLokinetRecords: "Record Lokinet",
-    onsWalletRecords: "Record Portafoglio",
     privateKeys: "Seed e chiavi",
     rescanWallet: "Riscansiona portafoglio",
-    ons: {
-      purchase: "ACQUISTA",
-      myOns: "I MIEI ONS"
-    },
     serviceNode: {
       registration: "REGISTRAZIONE",
       staking: "STAKING",
@@ -725,7 +678,6 @@ export default {
       createNew: "Crea nuovo portafoglio",
       createdOrRestored: "Portafoglio creato/ripristinato",
       importFromFile: "Importa portafoglio da file",
-      importFromLegacyGUI: "Importa portafoglio dalla GUI precedente",
       importFromOldGUI: "Importa portafoglio dalla vecchia GUI",
       restoreFromSeed: "Ripristina portafoglio da seed",
       restoreFromKeys: "Ripristina portafoglio da chiavi",

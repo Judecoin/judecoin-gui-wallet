@@ -6,7 +6,6 @@ import child_process from "child_process";
 const axios = require("../../../node_modules/axios/dist/node/axios.cjs");
 const queue = require("promise-queue");
 const http = require("http");
-const os = require("os");
 const fs = require("fs-extra");
 const path = require("upath");
 const crypto = require("crypto");
@@ -54,7 +53,6 @@ export class WalletRPC {
     this.id = 0;
     this.net_type = "mainnet";
     this.heartbeat = null;
-    this.onsHeartbeat = null;
     this.wallet_state = {
       open: false,
       name: "",
@@ -62,8 +60,7 @@ export class WalletRPC {
       balance: null,
       unlocked_balance: null,
       accrued_balance: null,
-      accrued_balance_next_payout: null,
-      onsRecords: []
+      accrued_balance_next_payout: null
     };
     this.isRPCSyncing = false;
     this.dirs = null;
@@ -74,9 +71,6 @@ export class WalletRPC {
     // whole thing to the renderer
     this.pending_tx = null;
     this.txDestinations = {};
-
-    // A mapping of name => type
-    this.purchasedNames = {};
 
     this.height_regexes = [
       {
@@ -313,15 +307,6 @@ export class WalletRPC {
         this.validateAddress(params.address);
         break;
 
-      case "decrypt_record": {
-        const record = await this.decryptONSRecord(params.type, params.name);
-        this.sendGateway("set_decrypt_record_result", {
-          record,
-          decrypted: !!record
-        });
-        break;
-      }
-
       case "copy_old_gui_wallets":
         this.copyOldGuiWallets(params.wallets || []);
         break;
@@ -434,30 +419,6 @@ export class WalletRPC {
           !!params.isSweepAll
         );
         break;
-      case "purchase_ons":
-        this.purchaseONS(
-          params.password,
-          params.type,
-          params.name,
-          params.value,
-          params.owner || "",
-          params.backup_owner || ""
-        );
-        break;
-      case "ons_renew_mapping":
-        this.onsRenewMapping(params.password, params.type, params.name);
-        break;
-      case "update_ons_mapping":
-        this.updateONSMapping(
-          params.password,
-          params.type,
-          params.name,
-          params.value,
-          params.owner || "",
-          params.backup_owner || ""
-        );
-        break;
-
       case "prove_transaction":
         this.proveTransaction(params.txid, params.address, params.message);
         break;
@@ -1029,8 +990,6 @@ export class WalletRPC {
         this.startHeartbeat();
       }
 
-      this.purchasedNames = {};
-
       this.sendGateway("set_wallet_data", {
         info: {
           hardware_wallet
@@ -1059,12 +1018,6 @@ export class WalletRPC {
       this.heartbeatAction();
     }, 5000 * multiplier);
     this.heartbeatAction(true);
-
-    clearInterval(this.onsHeartbeat);
-    this.onsHeartbeat = setInterval(() => {
-      this.updateLocalONSRecords();
-    }, 30 * 1000 * multiplier); // Every 30 seconds
-    this.updateLocalONSRecords();
   }
 
   heartbeatAction(extended = false) {
@@ -1199,326 +1152,6 @@ export class WalletRPC {
         }
       }
     });
-  }
-
-  async updateLocalONSRecords() {
-    try {
-      const addressData = await this.sendRPC(
-        "get_address",
-        { account_index: 0 },
-        5000
-      );
-      if (
-        addressData.hasOwnProperty("error") ||
-        !addressData.hasOwnProperty("result")
-      ) {
-        return;
-      }
-
-      // Pull out all our addresses from the data and make sure they're valid
-      const results = addressData.result.addresses || [];
-      const addresses = results.map(a => a.address).filter(a => !!a);
-      if (addresses.length === 0) return;
-
-      const records = await this.backend.daemon.getONSRecordsForOwners(
-        addresses
-      );
-
-      // We need to ensure that we decrypt any incoming records that we already have
-      const currentRecords = this.wallet_state.onsRecords;
-      const recordsToUpdate = { ...this.purchasedNames };
-      const newRecords = records.map(record => {
-        // If we have a new record or we haven't decrypted our current record then we should return the new record
-        const current = currentRecords.find(
-          c => c.name_hash === record.name_hash
-        );
-        if (!current || !current.name) return record;
-
-        // We need to check if we need to re-decrypt the record.
-        // This is only necessary if the encrypted_value changed.
-        const needsToUpdate =
-          current.encrypted_value !== record.encrypted_value;
-        if (needsToUpdate) {
-          const { name, type } = current;
-          recordsToUpdate[name] = type;
-
-          return {
-            name,
-            ...record
-          };
-        }
-
-        // Otherwise just update our current record with new information (in the case that owner or backup_owner was updated)
-        return {
-          ...current,
-          ...record
-        };
-      });
-
-      this.wallet_state.onsRecords = newRecords;
-
-      // fetch the known (cached) records from the wallet and add the data
-      // to the records being set in state
-      let known_names = await this.onsKnownNames();
-
-      // Fill the necessary decrypted values of the cached ONS names
-      for (let r of newRecords) {
-        for (let k of known_names) {
-          if (k.hashed === r.name_hash) {
-            r["name"] = k.name;
-            r["value"] = k.value;
-            r["expiration_height"] = k.expiration_height;
-          }
-        }
-      }
-
-      this.sendGateway("set_wallet_data", { onsRecords: newRecords });
-
-      // Decrypt the records serially
-      let updatePromise = Promise.resolve();
-      for (const [name, type] of Object.entries(recordsToUpdate)) {
-        updatePromise = updatePromise.then(() => {
-          this.decryptONSRecord(type, name);
-        });
-      }
-    } catch (e) {
-      console.debug("Something went wrong when updating ONS records.");
-    }
-  }
-
-  /*
-  Get the ONS records cached in this wallet. 
-  */
-  async onsKnownNames() {
-    try {
-      let params = {
-        decrypt: true,
-        include_expired: false
-      };
-
-      let data = await this.sendRPC("ons_known_names", params);
-
-      if (data.result && data.result.known_names) {
-        return data.result.known_names;
-      } else {
-        return [];
-      }
-    } catch (e) {
-      console.debug("There was an error getting known ONS records.");
-      return [];
-    }
-  }
-
-  /*
-  Renews an ONS (Lokinet) mapping, since they can expire
-  type can be:
-  lokinet_1y, lokinet_2y, lokinet_5y, lokinet_10y
-  */
-  onsRenewMapping(password, type, name) {
-    let _name = name.trim().toLowerCase();
-
-    // the RPC accepts names with the .loki already appeneded only
-    // can be lokinet_1y, lokinet_2y, lokinet_5y, lokinet_10y
-    if (type.startsWith("lokinet")) {
-      _name = _name + ".loki";
-    }
-
-    crypto.pbkdf2(
-      password,
-      this.auth[2],
-      1000,
-      64,
-      "sha512",
-      (err, password_hash) => {
-        if (err) {
-          this.sendGateway("set_ons_status", {
-            code: -1,
-            i18n: "notification.errors.internalError",
-            sending: false
-          });
-          return;
-        }
-        if (!this.isValidPasswordHash(password_hash)) {
-          this.sendGateway("set_ons_status", {
-            code: -1,
-            i18n: "notification.errors.invalidPassword",
-            sending: false
-          });
-          return;
-        }
-
-        const params = {
-          type,
-          name: _name
-        };
-
-        this.sendRPC("ons_renew_mapping", params).then(data => {
-          if (data.hasOwnProperty("error")) {
-            let error =
-              data.error.message.charAt(0).toUpperCase() +
-              data.error.message.slice(1);
-            this.sendGateway("set_ons_status", {
-              code: -1,
-              message: error,
-              sending: false
-            });
-            return;
-          }
-
-          this.purchasedNames[name.trim()] = type;
-
-          setTimeout(() => this.updateLocalONSRecords(), 5000);
-
-          this.sendGateway("set_ons_status", {
-            code: 0,
-            i18n: "notification.positive.nameRenewed",
-            sending: false
-          });
-        });
-      }
-    );
-  }
-
-  /*
-  Get our ONS record and update our wallet state with decrypted values.
-  This will return `null` if the record is not in our currently stored records.
-  */
-  async decryptONSRecord(type, name) {
-    let _type = type;
-    // type can initially be "lokinet_1y" etc. on a purchase
-    if (type.startsWith("lokinet")) {
-      _type = "lokinet";
-    }
-    try {
-      const record = await this.getONSRecord(_type, name);
-      if (!record) return null;
-
-      // Update our current records with the new decrypted record
-      const currentRecords = this.wallet_state.onsRecords;
-      const isOurRecord = currentRecords.find(
-        c => c.name_hash === record.name_hash
-      );
-      if (!isOurRecord) {
-        return null;
-      } else {
-        // if it's our record, we can cache it
-        const _record = {
-          type: record.type,
-          name: record.name
-        };
-        const params = {
-          names: [_record]
-        };
-        this.sendRPC("ons_add_known_names", params);
-      }
-
-      const newRecords = currentRecords.map(current => {
-        if (current.name_hash === record.name_hash) {
-          return record;
-        }
-        return current;
-      });
-      this.wallet_state.onsRecords = newRecords;
-      this.sendGateway("set_wallet_data", { onsRecords: newRecords });
-      return record;
-    } catch (e) {
-      console.debug("Something went wrong decrypting an ONS record.");
-      return null;
-    }
-  }
-
-  /*
-  Get a ONS record associated with the given name
-  */
-  async getONSRecord(type, name) {
-    // We support session, wallet and lokinet
-    const types = ["session", "wallet", "lokinet"];
-    if (!types.includes(type)) return null;
-
-    if (!name || name.trim().length === 0) return null;
-
-    const lowerCaseName = name.toLowerCase();
-
-    let fullName = lowerCaseName;
-    if (type === "lokinet" && !name.endsWith(".loki")) {
-      fullName = fullName + ".loki";
-    }
-
-    const nameHash = await this.hashONSName(type, lowerCaseName);
-    if (!nameHash) return null;
-
-    const record = await this.backend.daemon.getONSRecord(nameHash);
-    if (!record || !record.encrypted_value) return null;
-
-    // Decrypt the value if possible
-    const value = await this.decryptONSValue(
-      type,
-      fullName,
-      record.encrypted_value
-    );
-
-    return {
-      name: fullName,
-      value,
-      ...record
-    };
-  }
-
-  async hashONSName(type, name) {
-    if (!type || !name) return null;
-
-    let fullName = name;
-    if (type === "lokinet" && !name.endsWith(".loki")) {
-      fullName = fullName + ".loki";
-    }
-
-    try {
-      const data = await this.sendRPC("ons_hash_name", {
-        type,
-        name: fullName
-      });
-
-      if (data.hasOwnProperty("error")) {
-        let error =
-          data.error.message.charAt(0).toUpperCase() +
-          data.error.message.slice(1);
-        throw new Error(error);
-      }
-
-      return (data.result && data.result.name) || null;
-    } catch (e) {
-      console.debug("Failed to hash an ONS name.");
-      return null;
-    }
-  }
-
-  async decryptONSValue(type, name, encrypted_value) {
-    if (!type || !name || !encrypted_value) return null;
-
-    let fullName = name;
-    if (type === "lokinet" && !name.endsWith(".loki")) {
-      fullName = fullName + ".loki";
-    }
-
-    try {
-      const data = await this.sendRPC("ons_decrypt_value", {
-        type,
-        name: fullName,
-        encrypted_value
-      });
-
-      if (data.hasOwnProperty("error")) {
-        let error =
-          data.error.message.charAt(0).toUpperCase() +
-          data.error.message.slice(1);
-        throw new Error(error);
-      }
-
-      return (data.result && data.result.value) || null;
-    } catch (e) {
-      console.debug("Failed to decrypt an ONS value.");
-      return null;
-    }
   }
 
   async sign(data) {
@@ -2084,171 +1717,6 @@ export class WalletRPC {
     };
 
     crypto.pbkdf2(password, this.auth[2], 1000, 64, "sha512", cryptoCallback);
-  }
-
-  purchaseONS(password, type, name, value, owner, backupOwner) {
-    let _name = name.trim().toLowerCase();
-    const _owner = owner.trim() === "" ? null : owner;
-    const backup_owner = backupOwner.trim() === "" ? null : backupOwner;
-
-    // the RPC accepts names with the .loki already appeneded only
-    // can be lokinet_1y, lokinet_2y, lokinet_5y, lokinet_10y
-    if (type.startsWith("lokinet")) {
-      _name = _name + ".loki";
-      value = value + ".loki";
-    }
-
-    crypto.pbkdf2(
-      password,
-      this.auth[2],
-      1000,
-      64,
-      "sha512",
-      (err, password_hash) => {
-        if (err) {
-          this.sendGateway("set_ons_status", {
-            code: -1,
-            i18n: "notification.errors.internalError",
-            sending: false
-          });
-          return;
-        }
-        if (!this.isValidPasswordHash(password_hash)) {
-          this.sendGateway("set_ons_status", {
-            code: -1,
-            i18n: "notification.errors.invalidPassword",
-            sending: false
-          });
-          return;
-        }
-
-        const params = {
-          type,
-          owner: _owner,
-          backup_owner,
-          name: _name,
-          value
-        };
-
-        this.sendRPC("ons_buy_mapping", params).then(data => {
-          if (data.hasOwnProperty("error")) {
-            let error =
-              data.error.message.charAt(0).toUpperCase() +
-              data.error.message.slice(1);
-            this.sendGateway("set_ons_status", {
-              code: -1,
-              message: error,
-              sending: false
-            });
-            return;
-          }
-
-          this.purchasedNames[name.trim()] = type;
-
-          // Fetch new records and then get the decrypted record for the one we just inserted
-          setTimeout(() => this.updateLocalONSRecords(), 5000);
-
-          this.sendGateway("set_ons_status", {
-            code: 0,
-            i18n: "notification.positive.namePurchased",
-            sending: false
-          });
-        });
-      }
-    );
-  }
-
-  updateONSMapping(password, type, name, value, owner, backupOwner) {
-    let _name = name.trim().toLowerCase();
-    const _owner = owner.trim() === "" ? null : owner;
-    const backup_owner = backupOwner.trim() === "" ? null : backupOwner;
-
-    // updated records have type "lokinet" or "session"
-    // UI passes the values without the extension
-    if (type === "lokinet") {
-      _name = _name + ".loki";
-      value = value + ".loki";
-    }
-
-    crypto.pbkdf2(
-      password,
-      this.auth[2],
-      1000,
-      64,
-      "sha512",
-      (err, password_hash) => {
-        if (err) {
-          this.sendGateway("set_ons_status", {
-            code: -1,
-            i18n: "notification.errors.internalError",
-            sending: false
-          });
-          return;
-        }
-        if (!this.isValidPasswordHash(password_hash)) {
-          this.sendGateway("set_ons_status", {
-            code: -1,
-            i18n: "notification.errors.invalidPassword",
-            sending: false
-          });
-          return;
-        }
-
-        const params = {
-          type,
-          owner: _owner,
-          backup_owner,
-          name: _name,
-          value
-        };
-
-        this.sendRPC("ons_update_mapping", params).then(data => {
-          if (data.hasOwnProperty("error")) {
-            let error =
-              data.error.message.charAt(0).toUpperCase() +
-              data.error.message.slice(1);
-            this.sendGateway("set_ons_status", {
-              code: -1,
-              message: error,
-              sending: false
-            });
-            return;
-          }
-
-          this.purchasedNames[name.trim()] = type;
-
-          // Fetch new records and then get the decrypted record for the one we just inserted
-          setTimeout(() => this.updateLocalONSRecords(), 5000);
-
-          // Optimistically update our record
-          const { onsRecords } = this.wallet_state;
-          const newRecords = onsRecords.map(record => {
-            if (
-              record.type === type &&
-              record.name &&
-              record.name.toLowerCase() === _name
-            ) {
-              return {
-                ...record,
-                owner: _owner,
-                backup_owner,
-                value
-              };
-            }
-
-            return record;
-          });
-          this.wallet_state.onsRecords = newRecords;
-          this.sendGateway("set_wallet_data", { onsRecords: newRecords });
-
-          this.sendGateway("set_ons_status", {
-            code: 0,
-            i18n: "notification.positive.onsRecordUpdated",
-            sending: false
-          });
-        });
-      }
-    );
   }
 
   proveTransaction(txid, address, message) {
@@ -2977,7 +2445,7 @@ export class WalletRPC {
     this.listWallets();
   }
 
-  listWallets(legacy = false) {
+  listWallets() {
     let wallets = {
       list: [],
       directories: []
@@ -3074,59 +2542,6 @@ export class WalletRPC {
         // Something went wrong
       }
     });
-
-    // Check for legacy wallet files
-    if (legacy) {
-      wallets.legacy = [];
-      let legacy_paths = [];
-      if (os.platform() == "win32") {
-        legacy_paths = ["C:\\ProgramData\\Loki"];
-      } else {
-        legacy_paths = [path.join(os.homedir(), "Loki")];
-      }
-      for (var i = 0; i < legacy_paths.length; i++) {
-        try {
-          let legacy_config_path = path.join(
-            legacy_paths[i],
-            "config",
-            "wallet_info.json"
-          );
-          if (this.net_type === "test") {
-            legacy_config_path = path.join(
-              legacy_paths[i],
-              "testnet",
-              "config",
-              "wallet_info.json"
-            );
-          }
-          if (!fs.existsSync(legacy_config_path)) {
-            continue;
-          }
-
-          let legacy_config = JSON.parse(
-            fs.readFileSync(legacy_config_path, "utf8")
-          );
-          let legacy_wallet_path = legacy_config.wallet_filepath;
-          if (!fs.existsSync(legacy_wallet_path)) {
-            continue;
-          }
-
-          let legacy_address = "";
-          if (fs.existsSync(legacy_wallet_path + ".address.txt")) {
-            legacy_address = fs.readFileSync(
-              legacy_wallet_path + ".address.txt",
-              "utf8"
-            );
-          }
-          wallets.legacy.push({
-            path: legacy_wallet_path,
-            address: legacy_address
-          });
-        } catch (e) {
-          // Something went wrong
-        }
-      }
-    }
 
     this.sendGateway("wallet_list", wallets);
   }
@@ -3238,7 +2653,6 @@ export class WalletRPC {
 
   async closeWallet() {
     clearInterval(this.heartbeat);
-    clearInterval(this.onsHeartbeat);
     this.wallet_state = {
       open: false,
       name: "",
@@ -3246,11 +2660,9 @@ export class WalletRPC {
       balance: null,
       unlocked_balance: null,
       accrued_balance: null,
-      accrued_balance_next_payout: null,
-      onsRecords: []
+      accrued_balance_next_payout: null
     };
 
-    this.purchasedNames = {};
     this.txDestinations = {};
 
     await this.saveWallet();

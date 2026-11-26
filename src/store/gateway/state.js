@@ -13,8 +13,6 @@ export default {
   },
   wallets: {
     list: [],
-    legacy: [],
-
     // List of wallets that are in a sub folder (format of the old GUI)
     directories: []
   },
@@ -51,7 +49,6 @@ export default {
       unused: [],
       address_book: []
     },
-    onsRecords: [],
     isRPCSyncing: false
   },
   tx_status: {
@@ -107,12 +104,6 @@ export default {
     sending: false
   },
   verify_status: {
-    code: 0,
-    message: "",
-    i18n: "",
-    sending: false
-  },
-  ons_status: {
     code: 0,
     message: "",
     i18n: "",

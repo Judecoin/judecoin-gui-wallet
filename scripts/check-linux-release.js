@@ -176,7 +176,6 @@ const rendererSources = [
 assert.ok(rendererSources.every(source => !source.includes("files[0].path")));
 
 const userFacingSources = [
-  "src/components/ons/ons_purchase.vue",
   ...fs
     .readdirSync(path.join(root, "src/i18n"))
     .filter(filename => filename.endsWith(".js"))

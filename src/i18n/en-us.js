@@ -40,7 +40,6 @@ export default {
     generate: "GENERATE",
     import: "IMPORT",
     importWallet: "IMPORT WALLET | IMPORT WALLETS",
-    ons: "JUDE NAME SERVICE",
     max: "MAX",
     min: "MIN",
     next: "NEXT",
@@ -120,11 +119,6 @@ export default {
       message: "Do you want to {type} key images?",
       export: "Export",
       import: "Import"
-    },
-    onsUpdate: {
-      title: "Update ONS record",
-      message: "Do you want to update the ONS record?",
-      ok: "UPDATE"
     },
     noPassword: {
       title: "No password set",
@@ -253,10 +247,8 @@ export default {
     },
     limitDownloadRate: "LIMIT DOWNLOAD RATE",
     limitUploadRate: "LIMIT UPLOAD RATE",
-    onsType: "ONS RECORD TYPE",
     localDaemonIP: "LOCAL DAEMON IP",
     localDaemonPort: "LOCAL DAEMON PORT",
-    lokinetFullAddress: "LOKINET FULL ADDRESS",
     maxIncomingPeers: "MAX INCOMING PEERS",
     maxOutgoingPeers: "MAX OUTGOING PEERS",
     message: "MESSAGE",
@@ -276,7 +268,6 @@ export default {
     seedLanguage: "SEED LANGUAGE",
     serviceNodeCommand: "SERVICE NODE COMMAND",
     serviceNodeKey: "SERVICE NODE KEY",
-    sessionId: "SESSION ID",
     signature: "SIGNATURE",
     transactionId: "TRANSACTION ID",
     walletAddress: "WALLET ADDRESS",
@@ -317,13 +308,10 @@ export default {
     changePassword: "Change Password",
     copyAddress: "Copy address",
     copyBackupOwner: "Copy backup owner",
-    copyLokinetAddress: "Copy lokinet address",
-    copyLokinetName: "Copy lokinet name",
     copyName: "Copy name",
     copyOwner: "Copy owner",
     copyQR: "Copy QR code",
     copySeedWords: "Copy seed words",
-    copySessionId: "Copy session ID",
     copySpendKey: "Copy spend key",
     copyServiceNodeKey: "Copy service node key",
     copyTransactionId: "Copy transaction ID",
@@ -353,16 +341,12 @@ export default {
       backupOwnerCopied: "Backup owner copied to clipboard",
       bannedPeer: "Banned {host} until {time}",
       copied: "{item} copied to clipboard",
-      decryptedONSRecord: "Successfully decrypted ONS Record for {name}",
       exportTransfers: "Transfers exported to {filename}",
       itemSaved: "{item} saved to {filename}",
       keyImages: {
         exported: "Key images exported to {filename}",
         imported: "Key images imported"
       },
-      onsRecordUpdated: "ONS Record was successfully updated",
-      lokinetAddressCopied: "Full lokinet address copied",
-      lokinetNameCopied: "Lokinet name copied",
       passwordUpdated: "Password updated",
       namePurchased: "Name successfully purchased",
       nameRenewed: "Name successfully renewed",
@@ -390,7 +374,6 @@ export default {
       copyWalletFail: "Failed to copy wallet",
       copyingPrivateKeys: "Error copying private keys",
       dataPathNotFound: "Data storage path not found",
-      decryptONSRecord: "Failed to decrypt ONS Record for {name}",
       differentNetType: "Remote node is using a different nettype",
       enterSeedWords: "Enter seed words",
       enterTransactionId: "Enter transaction ID",
@@ -460,11 +443,6 @@ export default {
     dataToSign: "Data you want to sign with your primary address's private key",
     filterTx: "Enter an ID, name, address or amount",
     hexCharacters: "{count} hexadecimal characters",
-    onsName: "The name to purchase via Jude Name Service",
-    onsBackupOwner: "The wallet address of the backup owner",
-    onsDecryptName: "A ONS name that belongs to you",
-    lokinetFullAddress:
-      "Full lokinet address to map ONS name to (without .loki)",
     mnemonicSeed: "25 word mnemonic seed",
     publicWalletAddress: "The wallet's main public address (begins with J)",
     pasteTransactionId: "Paste transaction ID",
@@ -473,11 +451,9 @@ export default {
       "Optional message against which the signature is signed",
     recipientWalletAddress: "Recipient's wallet address",
     selectAFile: "Please select a file",
-    sessionId: "The Session ID to link to Jude Name Service",
     signature: "Signature to verify",
     transactionNotes: "Additional notes to locally attach to the transaction",
     unsignedData: "The data as it should look before it was signed",
-    walletAddress: "Wallet address to map ONS name to",
     walletName: "A name for your wallet",
     walletPassword: "Wallet password"
   },
@@ -540,23 +516,10 @@ export default {
     editAddressBookEntry: "Edit address book entry",
     expirationHeight: "Expiration height",
     nextPayout: "Next payout",
-    ons: {
-      sessionID: "Session ID",
-      wallet: "Wallet Address",
-      lokinetName1Year: "Lokinet Name 1 year",
-      lokinetNameXYears: "Lokinet Name {years} years",
-      prices: "ONS Prices:"
-    },
-    onsPurchaseDescription:
-      "Purchase or update an ONS record. If you purchase a name, it may take a minute or two for it to show up in the list.",
-    onsDescription:
-      "Here you can find all the ONS names owned by this wallet. Decrypting a record you own will return the name and value of that ONS record.",
     hardwareWallet: "Hardware wallet",
     hardwareWallets: "Hardware wallets",
     loadingSettings: "Loading settings",
     judeBalance: "Balance",
-    lokinetNameDescription:
-      "Purchase or update a name on Lokinet. If you purchase a name it may take a minute or two for it to show up in the list. To learn more about lokinet visit: ",
     judeAccumulatedRewards: "Accumulated rewards",
     judeUnlockedBalance: "Unlocked balance",
     judeUnlockedShort: "Unlocked",
@@ -589,7 +552,6 @@ export default {
     saveToAddressBook: "Save to address book",
     seedWords: "Seed words",
     selectLanguage: "Select language",
-    registrationStakingMigrationJudeToSessionToken: "",
     serviceNodeContributionDescription:
       "Staking contributes to the safety of the Judecoin network. For your contribution, you earn JUDE. To learn more about staking, please visit the",
     serviceNodeRegistrationDescription:
@@ -688,16 +650,8 @@ export default {
     changePassword: "Change password",
     configure: "Configure",
     currentlyStakedNodes: "Currently staked nodes",
-    onsRecordDetails: "ONS record details",
-    onsSessionRecords: "Session records",
-    onsLokinetRecords: "Lokinet records",
-    onsWalletRecords: "Wallet records",
     privateKeys: "Seed and keys",
     rescanWallet: "Rescan wallet",
-    ons: {
-      purchase: "PURCHASE",
-      myOns: "MY ONS"
-    },
     serviceNode: {
       registration: "REGISTRATION",
       staking: "STAKING",
@@ -720,7 +674,6 @@ export default {
       createNew: "Create new wallet",
       createdOrRestored: "Wallet created/restored",
       importFromFile: "Import wallet from file",
-      importFromLegacyGUI: "Import wallet from legacy GUI",
       importFromOldGUI: "Import wallet from old GUI",
       restoreFromSeed: "Restore wallet from seed",
       restoreFromKeys: "Restore wallet from keys",

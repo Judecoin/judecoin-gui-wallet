@@ -229,9 +229,6 @@ export default {
     },
     importOldGuiWallets() {
       this.$router.replace({ path: "wallet-select/import-old-gui" });
-    },
-    importLegacyWallet() {
-      this.$router.replace({ path: "wallet-select/import-legacy" });
     }
   }
 };
